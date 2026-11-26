@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f5">
+    <meta name="description" content="แดชบอร์ดข้อมูลยอดขายและสต็อกร้านโทรศัพท์">
+    <title>ร้านมือถือ — Phone Store Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main id="login-screen" class="login-screen">
+      <section class="login-visual">
+        <div class="visual-topline"><span class="brand-mark">P</span><span>PHONE STORE <span class="brand-divider">/</span> RETAIL</span></div>
+        <div class="phone-scene" aria-hidden="true">
+          <div class="phone-halo"></div>
+          <div class="phone-device">
+            <div class="phone-camera"></div>
+            <div class="phone-screen">
+              <span class="phone-status">09:41 <span>● ● ●</span></span>
+              <div class="phone-app-icon">P</div>
+              <span class="phone-screen-label">MOBILE STORE</span>
+              <span class="phone-screen-title">Smart<br>choices.<br>Clear view.</span>
+              <div class="phone-mini-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="phone-screen-foot">STORE SALES <b>LIVE</b></span>
+            </div>
+          </div>
+          <div class="floating-note"><span class="note-icon">↗</span><span><b>ภาพรวมร้าน</b><small>ยอดขาย · กำไร · สต็อก</small></span></div>
+          <div class="visual-caption"><span class="caption-line"></span><span>BETTER INSIGHT. BETTER SERVICE.</span></div>
+        </div>
+        <div class="login-visual-footer"><span>พื้นที่ทดลองสำหรับร้านโทรศัพท์</span><span>MOBILE STORE INTELLIGENCE</span></div>
+      </section>
+      <section class="login-panel">
+        <div class="login-panel-inner">
+          <div class="mobile-brand"><span class="brand-mark">P</span><span>PHONE STORE <span class="brand-divider">/</span> RETAIL</span></div>
+          <div class="login-kicker"><span class="live-dot"></span> PHONE STORE · ADMIN PORTAL</div>
+          <h1>ยินดีต้อนรับ<br>กลับมา<span class="accent-period">.</span></h1>
+          <p class="login-intro">ลงชื่อเข้าใช้เพื่อดูยอดขาย สินค้า<br>และภาพรวมร้านโทรศัพท์</p>
+          <form id="login-form" class="login-form">
+            <label for="login-user">ชื่อผู้ใช้</label>
+            <div class="input-wrap"><span class="input-icon">◎</span><input id="login-user" name="username" autocomplete="username" value="admin" required><span class="input-suffix">ADMIN</span></div>
+            <label for="login-password">รหัสผ่าน</label>
+            <div class="input-wrap"><span class="input-icon">⌑</span><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required><button class="password-toggle" type="button" aria-label="แสดงรหัสผ่าน">แสดง</button></div>
+            <div id="login-error" class="login-error" role="alert"></div>
+            <button class="login-submit" type="submit"><span>เข้าสู่แดชบอร์ด</span><span class="submit-arrow">↗</span></button>
+          </form>
+          <div class="demo-hint"><span class="hint-icon">i</span><span>บัญชีทดลอง <b>admin</b> / <b>12345</b></span></div>
+          <div class="login-security"><span>⌑</span> เดโมสำหรับใช้งานในเครื่อง · ไม่มีการส่งข้อมูลออก</div>
+        </div>
+        <div class="login-copyright"><span>© 2025 PHONE STORE</span><span>SALES DASHBOARD</span></div>
+      </section>
+    </main>
+
+    <div id="app-shell" class="app-shell hidden">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark">P</div>
+          <div class="brand-copy"><b>PHONE STORE</b><span>SALES & INVENTORY</span></div>
+          <button id="sidebar-close" class="icon-button sidebar-close" aria-label="ปิดเมนู">×</button>
+        </div>
+        <div class="workspace-label">ร้านค้า</div>
+        <nav class="side-nav" aria-label="เมนูหลัก">
+          <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span><span>ภาพรวมร้าน</span><span class="nav-chevron">↗</span></button>
+          <button class="nav-item" data-page="records"><span class="nav-icon">▤</span><span>รายการขาย</span><span class="nav-count" id="nav-record-count">350</span></button>
+          <button class="nav-item" data-page="inventory"><span class="nav-icon">▣</span><span>สินค้าและสต็อก</span></button>
+          <button class="nav-item" data-page="quality"><span class="nav-icon">◇</span><span>คุณภาพข้อมูล</span><span class="nav-count warn" id="nav-issue-count">—</span></button>
+          <div class="nav-separator"></div>
+          <button class="nav-item" data-page="insights"><span class="nav-icon">↗</span><span>ข้อค้นพบ</span></button>
+          <button class="nav-item" data-page="guide"><span class="nav-icon">▧</span><span>คู่มือข้อมูล</span></button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-bottom">
+          <div class="dataset-chip"><span class="dataset-icon">⌁</span><span><b>ชุดข้อมูลตัวอย่าง</b><small>350 รายการขาย · 9 ฟิลด์</small></span><span class="online-dot"></span></div>
+          <button class="user-menu" id="logout-button"><span class="avatar">A</span><span class="user-copy"><b>ผู้ดูแลร้าน</b><small>บัญชีทดลอง</small></span><span class="logout-icon">⇥</span></button>
+        </div>
+      </aside>
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+      <main class="main-content">
+        <header class="topbar">
+          <button id="menu-button" class="icon-button menu-button" aria-label="เปิดเมนู">☰</button>
+          <div class="breadcrumbs"><span>ร้านมือถือ</span><span class="crumb-slash">/</span><b id="breadcrumb-current">ภาพรวมร้าน</b></div>
+          <div class="topbar-actions"><span class="period-indicator"><i></i> DATA PERIOD <b id="top-period-label">2025-01-01 — 2025-03-31</b></span><button id="top-export" class="top-export"><span>↓</span> ส่งออก CSV</button></div>
+        </header>
+        <div class="page-container">
+          <div id="status-banner" class="status-banner hidden" role="status"></div>
+          <section id="page-overview" class="page-view active">
+            <div class="page-heading">
+              <div><div class="eyebrow"><span class="live-dot"></span> PHONE STORE OVERVIEW <span class="eyebrow-date" id="overview-date"></span></div><h1>ภาพรวมร้าน<span class="accent-period">.</span></h1><p>ดูยอดขาย กำไร และสินค้าในสต็อกได้ในหน้าจอเดียว</p></div>
+              <button id="clear-filters" class="button-secondary clear-button"><span>↺</span> ล้างตัวกรอง</button>
+            </div>
+            <section class="store-hero" aria-label="คอลเลกชันร้านมือถือ">
+              <div class="store-hero-copy">
+                <div class="store-hero-kicker"><span></span> MOBILE COLLECTION</div>
+                <h2>เทคโนโลยีที่ใช่<br><em>สไตล์ที่เป็นคุณ</em></h2>
+                <p>สมาร์ตโฟน แท็บเล็ต และอุปกรณ์เสริม<br>คัดสรรจากแบรนด์ชั้นนำ</p>
+                <button class="store-hero-button" data-page="inventory">สำรวจสินค้า <span>↗</span></button>
+              </div>
+              <div class="store-hero-stage" aria-hidden="true">
+                <div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div>
+                <div class="hero-device hero-device-back hero-device-blue"><i></i><i></i><i></i><b></b></div>
+                <div class="hero-device hero-device-back hero-device-silver"><i></i><i></i><i></i><b></b></div>
+                <div class="hero-device hero-device-front"><span></span><i></i></div>
+                <div class="hero-floating-tag"><span>✦</span> SMART PICKS</div>
+              </div>
+            </section>
+            <div class="filter-panel">
+              <div class="filter-title"><span class="filter-symbol">⌕</span><span>ตัวกรองรายการขาย</span><small>ใช้กับตัวชี้วัดและกราฟ</small></div>
+              <div class="filter-controls">
+                <label class="filter-field"><span>ตั้งแต่วันที่</span><input id="filter-from" type="date" value="2025-01-01"></label>
+                <label class="filter-field"><span>ถึงวันที่</span><input id="filter-to" type="date" value="2025-03-31"></label>
+                <label class="filter-field"><span>แบรนด์</span><select id="filter-brand"><option value="">ทุกแบรนด์</option></select></label>
+                <label class="filter-field"><span>ประเภทสินค้า</span><select id="filter-category"><option value="">ทุกประเภท</option></select></label>
+                <label class="filter-field search-field"><span>ค้นหารหัส / รุ่นสินค้า</span><div class="search-wrap"><span>⌕</span><input id="filter-search" type="search" placeholder="พิมพ์เพื่อค้นหา..."><kbd>⌘ K</kbd></div></label>
+              </div>
+              <div class="filter-foot"><span><i class="tiny-green-dot"></i> กำลังดูข้อมูลที่ผ่านตัวกรอง</span><b id="filter-result-count">—</b></div>
+            </div>
+            <div id="empty-state" class="empty-state hidden"><span class="empty-icon">⌕</span><h3>ไม่พบข้อมูลตามเงื่อนไข</h3><p>ลองปรับช่วงวันที่ แบรนด์ หรือคำค้นหา แล้วดูอีกครั้ง</p><button id="empty-clear" class="button-secondary">ล้างตัวกรอง</button></div>
+            <div id="overview-content">
+              <div class="section-title-row"><div><h2>ตัวชี้วัดหลัก</h2><p>ยอดขายและกำไรคำนวณจากรายการที่ผ่านการตรวจสอบ</p></div><span class="data-source-note">กำไรขั้นต้น = ยอดขาย − ต้นทุนสินค้า</span></div>
+              <div class="kpi-grid">
+                <article class="kpi-card"><div class="kpi-head"><span>ยอดขายรวม</span><span class="kpi-icon green">฿</span></div><div class="kpi-value" id="kpi-revenue">—</div><div class="kpi-unit">บาท</div><div class="kpi-foot"><span class="kpi-foot-dot"></span><span id="kpi-revenue-count">—</span></div></article>
+                <article class="kpi-card"><div class="kpi-head"><span>ขายได้</span><span class="kpi-icon teal">▣</span></div><div class="kpi-value" id="kpi-units">—</div><div class="kpi-unit">เครื่อง / ชิ้น</div><div class="kpi-foot"><span class="kpi-foot-dot teal-dot"></span><span id="kpi-units-count">—</span></div></article>
+                <article class="kpi-card"><div class="kpi-head"><span>รายการขาย</span><span class="kpi-icon blue">▤</span></div><div class="kpi-value" id="kpi-transactions">—</div><div class="kpi-unit">รายการ</div><div class="kpi-foot"><span class="kpi-foot-dot blue-dot"></span><span>ตามตัวกรองที่เลือก</span></div></article>
+                <article class="kpi-card"><div class="kpi-head"><span>ต้นทุนสินค้า</span><span class="kpi-icon amber">↘</span></div><div class="kpi-value" id="kpi-cost">—</div><div class="kpi-unit">บาท · ต้นทุนขาย</div><div class="kpi-foot"><span class="kpi-foot-dot amber-dot"></span><span id="kpi-cost-count">—</span></div></article>
+                <article class="kpi-card highlight-kpi"><div class="kpi-head"><span>กำไรขั้นต้น</span><span class="kpi-icon lime">↗</span></div><div class="kpi-value" id="kpi-profit">—</div><div class="kpi-unit">บาท · ก่อนค่าใช้จ่ายร้าน</div><div class="kpi-foot"><span class="kpi-foot-dot lime-dot"></span><span id="kpi-margin">—</span></div></article>
+                <article class="kpi-card net-kpi"><div class="kpi-head"><span>สินค้าในสต็อก</span><span class="kpi-icon purple">▦</span></div><div class="kpi-value" id="kpi-stock">—</div><div class="kpi-unit">เครื่อง / ชิ้น · ภาพล่าสุด</div><div class="kpi-foot"><span class="kpi-foot-dot purple-dot"></span><span id="kpi-stock-count">—</span></div></article>
+              </div>
+              <div class="chart-grid">
+                <article class="panel chart-panel trend-panel">
+                  <div class="panel-heading"><div><div class="panel-kicker">SALES PERFORMANCE</div><h2>แนวโน้มยอดขาย</h2><p>ยอดขายรวมรายสัปดาห์จากช่วงเวลาที่เลือก</p></div><span class="chart-legend"><i class="legend-line"></i> ยอดขาย (บาท)</span></div>
+                  <div id="trend-chart" class="chart-area" role="img" aria-label="กราฟแนวโน้มยอดขาย"></div>
+                </article>
+                <article class="panel chart-panel brand-panel">
+                  <div class="panel-heading"><div><div class="panel-kicker">SALES BY BRAND</div><h2>ยอดขายตามแบรนด์</h2><p>เรียงตามยอดขายรวม</p></div><span class="chart-badge">บาท</span></div>
+                  <div id="brand-chart" class="brand-chart" role="img" aria-label="กราฟยอดขายตามแบรนด์"></div>
+                </article>
+              </div>
+              <div class="chart-grid lower-charts">
+                <article class="panel chart-panel category-panel">
+                  <div class="panel-heading"><div><div class="panel-kicker">PRODUCT MIX</div><h2>สัดส่วนยอดขายตามประเภท</h2><p>เปรียบเทียบยอดขายและจำนวนชิ้น</p></div></div>
+                  <div id="category-chart" class="category-chart"></div>
+                </article>
+                <article class="panel insight-panel">
+                  <div class="panel-heading"><div><div class="panel-kicker">QUICK INSIGHT</div><h2>สรุปสำหรับร้าน</h2><p>คำนวณจากรายการที่เลือก</p></div><span class="insight-spark">✳</span></div>
+                  <div id="quick-insights" class="quick-insights"></div>
+                </article>
+              </div>
+              <section class="featured-section">
+                <div class="section-title-row"><div><h2>สินค้ายอดขายสูงสุด</h2><p>รุ่นที่สร้างยอดขายรวมสูงสุดจากตัวกรองปัจจุบัน</p></div><span class="featured-section-tag">TOP PICKS</span></div>
+                <div id="featured-products" class="featured-products"></div>
+              </section>
+              <div class="data-disclaimer"><span>i</span><p>ข้อมูลและผลลัพธ์ในแดชบอร์ดนี้เป็นข้อมูลสังเคราะห์เพื่อการสาธิต ไม่ใช่ยอดขายหรือสต็อกจริงของร้านค้า</p></div>
+            </div>
+          </section>
+
+          <section id="page-records" class="page-view">
+            <div class="page-heading"><div><div class="eyebrow"><span class="live-dot"></span> SALES LEDGER</div><h1>รายการขาย<span class="accent-period">.</span></h1><p>ตรวจสอบรายการขาย ต้นทุน และกำไรขั้นต้นของแต่ละรายการ</p></div><button id="records-export" class="button-secondary"><span>↓</span> ส่งออก CSV</button></div>
+            <div class="filter-panel compact-filter">
+              <div class="filter-controls">
+                <label class="filter-field"><span>ตั้งแต่วันที่</span><input id="record-from" type="date"></label>
+                <label class="filter-field"><span>ถึงวันที่</span><input id="record-to" type="date"></label>
+                <label class="filter-field"><span>แบรนด์</span><select id="record-brand"><option value="">ทุกแบรนด์</option></select></label>
+                <label class="filter-field"><span>ประเภทสินค้า</span><select id="record-category"><option value="">ทุกประเภท</option></select></label>
+                <label class="filter-field search-field"><span>ค้นหารหัส / รุ่นสินค้า</span><div class="search-wrap"><span>⌕</span><input id="record-search" type="search" placeholder="พิมพ์เพื่อค้นหา..."></div></label>
+              </div>
+              <div class="filter-foot"><span>ผลลัพธ์ตามตัวกรอง</span><b id="record-result-count">—</b></div>
+            </div>
+            <div class="panel table-panel">
+              <div class="table-toolbar"><div><b>ข้อมูลยอดขาย</b><span id="records-summary">—</span></div><label class="page-size">แสดง <select id="record-page-size"><option>10</option><option>25</option><option>50</option></select> รายการ</label></div>
+              <div class="table-scroll"><table><thead><tr><th><button data-sort="sale_id" class="sort-button">รหัสขาย <span>↕</span></button></th><th><button data-sort="date" class="sort-button">วันที่ <span>↕</span></button></th><th><button data-sort="product_name" class="sort-button">สินค้า <span>↕</span></button></th><th>แบรนด์</th><th>ประเภท</th><th class="numeric"><button data-sort="quantity_sold" class="sort-button">จำนวน <span>↕</span></button></th><th class="numeric"><button data-sort="revenue" class="sort-button">ยอดขาย <span>↕</span></button></th><th class="numeric">ต้นทุน</th><th class="numeric">กำไรขั้นต้น</th><th>สถานะ</th></tr></thead><tbody id="records-body"></tbody></table></div>
+              <div class="table-footer"><span id="records-page-label">—</span><div class="pagination"><button id="records-prev" class="page-button" aria-label="หน้าก่อนหน้า">‹</button><span id="records-page-number">1 / 1</span><button id="records-next" class="page-button" aria-label="หน้าถัดไป">›</button></div></div>
+            </div>
+          </section>
+
+          <section id="page-inventory" class="page-view">
+            <div class="page-heading"><div><div class="eyebrow"><span class="live-dot"></span> PRODUCT & INVENTORY</div><h1>สินค้าและสต็อก<span class="accent-period">.</span></h1><p>ดูจำนวนคงเหลือล่าสุดและต้นทุนของสินค้าแต่ละรุ่น</p></div></div>
+            <div class="inventory-summary" id="inventory-summary"></div>
+            <div class="panel table-panel">
+              <div class="table-toolbar"><div><b>รายการสินค้า</b><span id="inventory-count">—</span></div><div class="inventory-filters"><label class="filter-field"><span>แบรนด์</span><select id="inventory-brand"><option value="">ทุกแบรนด์</option></select></label><label class="filter-field"><span>ประเภท</span><select id="inventory-category"><option value="">ทุกประเภท</option></select></label><label class="filter-field"><span>ค้นหารุ่นสินค้า</span><input id="inventory-search" type="search" placeholder="พิมพ์ชื่อรุ่น..."></label></div></div>
+              <div class="table-scroll"><table><thead><tr><th>สินค้า</th><th>แบรนด์</th><th>ประเภท</th><th class="numeric">คงเหลือล่าสุด</th><th class="numeric">ราคาขาย/ชิ้น</th><th class="numeric">ต้นทุน/ชิ้น</th><th>อัปเดตล่าสุด</th><th>สถานะสต็อก</th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+              <div class="table-footer"><span>สต็อกคำนวณจากภาพคงเหลือหลังขายครั้งล่าสุดที่ข้อมูลถูกต้อง</span></div>
+            </div>
+          </section>
+
+          <section id="page-quality" class="page-view">
+            <div class="page-heading"><div><div class="eyebrow"><span class="live-dot warning-dot"></span> DATA QUALITY</div><h1>คุณภาพข้อมูล<span class="accent-period">.</span></h1><p>ตรวจหาค่าว่าง ค่าผิดกฎ วันที่ผิด และรายการขายซ้ำ</p></div></div>
+            <div class="quality-summary-grid" id="quality-summary"></div>
+            <div class="quality-callout"><span class="callout-icon">i</span><div><b>แนวทางการจัดการข้อมูล</b><p>รายการที่ผิดกฎจะยังคงอยู่ในตารางตรวจสอบ แต่จะไม่นำไปคำนวณตัวชี้วัดที่ต้องอาศัยค่าที่ผิดนั้น ระบบไม่เติมค่าที่หายไปหรือแก้ข้อมูลต้นฉบับโดยการเดา</p></div></div>
+            <div class="panel table-panel">
+              <div class="table-toolbar"><div><b>รายการที่ต้องตรวจสอบ</b><span id="quality-count">—</span></div><label class="quality-filter">ตัวกรอง <select id="quality-filter"><option value="all">ทั้งหมด</option><option value="invalid">ผิดกฎ</option><option value="review">ควรตรวจสอบ</option></select></label></div>
+              <div class="table-scroll"><table><thead><tr><th>รหัสขาย</th><th>วันที่</th><th>สินค้า</th><th>ฟิลด์</th><th>ค่าที่พบ</th><th>กฎที่ตรวจพบ</th><th>การจัดการ</th></tr></thead><tbody id="quality-body"></tbody></table></div>
+              <div class="table-footer"><span id="quality-page-label">—</span><div class="pagination"><button id="quality-prev" class="page-button" aria-label="หน้าก่อนหน้า">‹</button><span id="quality-page-number">1 / 1</span><button id="quality-next" class="page-button" aria-label="หน้าถัดไป">›</button></div></div>
+            </div>
+          </section>
+
+          <section id="page-insights" class="page-view">
+            <div class="page-heading"><div><div class="eyebrow"><span class="live-dot"></span> STORE INSIGHTS</div><h1>ข้อค้นพบ<span class="accent-period">.</span></h1><p>แนวทางต่อยอดจากข้อมูลยอดขายและสต็อกตัวอย่าง</p></div></div>
+            <div id="insights-grid" class="insights-grid"></div>
+            <div class="section-title-row insight-section-title"><div><h2>ข้อเสนอแนะในการนำไปใช้</h2><p>ใช้เป็นจุดเริ่มต้นในการตรวจสอบ ไม่ใช่ข้อสรุปแทนข้อมูลจริง</p></div></div>
+            <div class="recommendation-grid">
+              <article class="recommendation-card"><span>01</span><div><h3>วางแผนเติมสต็อก</h3><p>นำยอดขายจริงรายรุ่นมาเทียบกับจำนวนคงเหลือและเวลารอสินค้า ก่อนกำหนดจุดสั่งซื้อใหม่</p></div></article>
+              <article class="recommendation-card"><span>02</span><div><h3>ติดตามกำไรต่อรุ่น</h3><p>เปรียบเทียบราคาทุน โปรโมชั่น และค่าใช้จ่ายจริง เพื่อเห็นกำไรสุทธิ ไม่ใช่เฉพาะกำไรขั้นต้น</p></div></article>
+              <article class="recommendation-card"><span>03</span><div><h3>เชื่อมข้อมูลหลายช่องทาง</h3><p>ใช้รหัสสินค้าและรหัสรายการขายเดียวกันในหน้าร้านและออนไลน์ เพื่อลดรายการซ้ำและยอดคลาดเคลื่อน</p></div></article>
+            </div>
+            <div class="data-disclaimer"><span>i</span><p>ข้อค้นพบด้านบนสร้างจากข้อมูลสังเคราะห์และไม่ควรใช้เป็นคำแนะนำทางการเงินหรือคำสั่งซื้อจริง</p></div>
+          </section>
+
+          <section id="page-guide" class="page-view">
+            <div class="page-heading"><div><div class="eyebrow"><span class="live-dot"></span> DATA DICTIONARY</div><h1>คู่มือข้อมูล<span class="accent-period">.</span></h1><p>ความหมายของข้อมูล สูตรตัวชี้วัด และข้อจำกัดของแดชบอร์ด</p></div></div>
+            <div class="guide-grid">
+              <article class="panel guide-panel"><div class="panel-kicker">DATA FIELDS</div><h2>ฟิลด์ข้อมูล 9 รายการ</h2><dl class="field-list">
+                <div><dt>sale_id</dt><dd>รหัสอ้างอิงรายการขาย ต้องไม่ซ้ำ</dd></div><div><dt>date</dt><dd>วันที่ขายในรูปแบบ YYYY-MM-DD</dd></div><div><dt>product_name</dt><dd>ชื่อรุ่นโทรศัพท์ แท็บเล็ต หรืออุปกรณ์เสริม</dd></div><div><dt>brand</dt><dd>แบรนด์สินค้า</dd></div><div><dt>category</dt><dd>ประเภทสินค้า: สมาร์ตโฟน แท็บเล็ต หรืออุปกรณ์เสริม</dd></div><div><dt>quantity_sold</dt><dd>จำนวนเครื่องหรือชิ้นที่ขายในรายการ</dd></div><div><dt>unit_price_baht</dt><dd>ราคาขายต่อชิ้น หน่วยบาท</dd></div><div><dt>unit_cost_baht</dt><dd>ต้นทุนต่อชิ้น หน่วยบาท</dd></div><div><dt>stock_after_sale</dt><dd>จำนวนคงเหลือหลังรายการขาย ตามภาพสต็อกจำลอง</dd></div>
+              </dl></article>
+              <div class="guide-side">
+                <article class="panel guide-panel"><div class="panel-kicker">METRIC DEFINITIONS</div><h2>สูตรที่ใช้</h2><div class="formula-list"><div><b>ยอดขาย</b><code>จำนวนขาย × ราคาขายต่อชิ้น</code></div><div><b>ต้นทุนขาย</b><code>จำนวนขาย × ต้นทุนต่อชิ้น</code></div><div><b>กำไรขั้นต้น</b><code>ยอดขาย − ต้นทุนขาย</code></div><div><b>อัตรากำไรขั้นต้น</b><code>กำไรขั้นต้น ÷ ยอดขาย × 100</code></div></div></article>
+                <article class="panel guide-panel"><div class="panel-kicker">LIMITATIONS</div><h2>ข้อจำกัดและความเป็นส่วนตัว</h2><ul class="guide-bullets"><li>ข้อมูล 350 รายการเป็นข้อมูลสังเคราะห์ ไม่ใช่ข้อมูลจริงจากร้านโทรศัพท์</li><li>ตัวอย่างมีค่าผิดกฎและรายการซ้ำเพื่อสาธิตหน้าตรวจคุณภาพ</li><li>กำไรที่แสดงเป็นกำไรขั้นต้น ยังไม่หักค่าเช่า เงินเดือน ภาษี หรือค่าธรรมเนียม</li><li>Login เป็นเพียงเดโมฝั่งเบราว์เซอร์ ไม่ใช่ระบบยืนยันตัวตนเพื่อปกป้องข้อมูลจริง</li><li>ข้อมูลอยู่ในเครื่องและไม่มีการส่งออกไปยังเซิร์ฟเวอร์</li></ul></article>
+              </div>
+            </div>
+          </section>
+          <footer class="page-footer"><span>PHONE STORE · SALES DASHBOARD</span><span>ข้อมูลตัวอย่างเพื่อการสาธิตเท่านั้น</span></footer>
+        </div>
+      </main>
+    </div>
+    <div id="product-modal" class="product-modal-backdrop hidden" role="presentation">
+      <section class="product-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="product-detail-title" tabindex="-1">
+        <button id="product-modal-close" class="product-modal-close" type="button" aria-label="ปิดรายละเอียดสินค้า">×</button>
+        <div id="product-modal-content"></div>
+      </section>
+    </div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
